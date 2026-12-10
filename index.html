@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="建立 GitHub 仓库并归档笔记：从建库、提交、分支到 GitHub Pages、DeepSeek API、Codex CLI 与 Skills 的课程专题站。">
+  <meta name="theme-color" content="#f4f0e7">
+  <title>建立 GitHub 仓库并归档笔记 · AI 课程专题站</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="返回页面顶部">
+        <span class="brand-mark">AI</span>
+        <span class="brand-copy"><strong>Notes Studio</strong><small>课程知识工程</small></span>
+      </a>
+      <nav class="top-nav" aria-label="页面导航">
+        <a href="#2-github-核心概念">GitHub</a>
+        <a href="#3-网页端建库与上传笔记">发布流程</a>
+        <a href="#4-deepseek-api-与-codex-cli">AI 工具链</a>
+        <a href="#5-skills可复用的工作流">Skills</a>
+        <a href="#6-三项课后作业">作业</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span>COURSE FIELD GUIDE</span><span>2026 AUTUMN</span></p>
+          <h1>建立 GitHub 仓库<br><em>并归档笔记</em></h1>
+          <p class="hero-lead">把散落的课堂记录，变成可访问、可回滚、可复用的个人知识库。一次学会建库、版本管理、在线发布与 AI 工作流。</p>
+          <div class="hero-tags" aria-label="课程关键词">
+            <span>Markdown</span><span>GitHub Pages</span><span>DeepSeek API</span><span>Codex CLI</span><span>Skills</span>
+          </div>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#1-课程要解决的问题">开始学习 <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="#6-三项课后作业">查看三项作业</a>
+          </div>
+          <div class="hero-meta">
+            <div><strong>90–120</strong><span>分钟建议学习</span></div>
+            <div><strong>03</strong><span>项实践作业</span></div>
+            <div><strong>17</strong><span>项提交检查</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Git 分支与提交关系示意图">
+          <div class="visual-toolbar">
+            <span><i></i><i></i><i></i></span>
+            <code>notes / learning-path</code>
+          </div>
+          <div class="visual-canvas">
+            <svg viewBox="0 0 520 350" role="img" aria-labelledby="branch-title branch-desc">
+              <title id="branch-title">Git 主分支与笔记分支示意图</title>
+              <desc id="branch-desc">主分支依次提交，笔记分支产生两次修改，最终合并回主分支并发布到 GitHub Pages。</desc>
+              <defs>
+                <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.12"/>
+                </pattern>
+                <filter id="soft-shadow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#0f172a" flood-opacity="0.14"/>
+                </filter>
+              </defs>
+              <rect width="520" height="350" fill="url(#grid)"/>
+              <text x="36" y="52" class="svg-muted">BRANCH GRAPH</text>
+              <text x="36" y="80" class="svg-title">从修改到发布</text>
+
+              <path d="M78 174 H452" class="branch-main"/>
+              <path d="M174 174 C216 174 201 248 244 248 H350 C392 248 382 174 428 174" class="branch-side"/>
+
+              <g class="commit commit-main">
+                <circle cx="78" cy="174" r="13"/><text x="78" y="207">A</text>
+                <circle cx="174" cy="174" r="13"/><text x="174" y="207">B</text>
+                <circle cx="350" cy="174" r="13"/><text x="350" y="207">F</text>
+                <circle cx="452" cy="174" r="13"/><text x="452" y="207">G</text>
+              </g>
+              <g class="commit commit-side">
+                <circle cx="244" cy="248" r="13"/><text x="244" y="282">C</text>
+                <circle cx="304" cy="248" r="13"/><text x="304" y="282">D</text>
+              </g>
+
+              <rect x="44" y="106" width="118" height="38" rx="12" class="svg-card"/>
+              <text x="60" y="130" class="svg-label">main</text>
+              <rect x="222" y="294" width="162" height="38" rx="12" class="svg-card"/>
+              <text x="238" y="318" class="svg-label">notes/week-02</text>
+              <g filter="url(#soft-shadow)">
+                <rect x="378" y="93" width="108" height="43" rx="14" class="svg-pill"/>
+                <text x="400" y="120" class="svg-pill-text">Pages ↗</text>
+              </g>
+            </svg>
+            <div class="visual-caption">
+              <span>main</span>
+              <p>稳定版本持续可访问</p>
+              <strong>merge → publish</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="outcome-strip" aria-label="课程收获">
+      <div class="outcome-inner">
+        <article>
+          <span class="outcome-icon">01</span>
+          <div><h2>会建库</h2><p>用网页完成仓库创建、文件上传和 README 设计。</p></div>
+        </article>
+        <article>
+          <span class="outcome-icon">02</span>
+          <div><h2>会留痕</h2><p>用提交、分支和 Pull Request 保留每一次修改。</p></div>
+        </article>
+        <article>
+          <span class="outcome-icon">03</span>
+          <div><h2>会发布</h2><p>用 GitHub Pages 把 Markdown 变成可分享的网站。</p></div>
+        </article>
+        <article>
+          <span class="outcome-icon">04</span>
+          <div><h2>会复用</h2><p>用 AI 工具与 Skills 把有效流程固化为方法。</p></div>
+        </article>
+      </div>
+    </section>
+
+    <div class="content-shell">
+      <article class="article">
+        <section class="toc-panel"><p class="toc-eyebrow">Course Map</p><h2 id="本页导航">本页导航</h2>
+<ul>
+<li><a href="#1-%E8%AF%BE%E7%A8%8B%E8%A6%81%E8%A7%A3%E5%86%B3%E7%9A%84%E9%97%AE%E9%A2%98">1. 课程要解决的问题</a></li>
+<li><a href="#2-github-%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5">2. GitHub 核心概念</a></li>
+<li><a href="#3-%E7%BD%91%E9%A1%B5%E7%AB%AF%E5%BB%BA%E5%BA%93%E4%B8%8E%E4%B8%8A%E4%BC%A0%E7%AC%94%E8%AE%B0">3. 网页端建库与上传笔记</a></li>
+<li><a href="#4-deepseek-api-%E4%B8%8E-codex-cli">4. DeepSeek API 与 Codex CLI</a></li>
+<li><a href="#5-skills%E5%8F%AF%E5%A4%8D%E7%94%A8%E7%9A%84%E5%B7%A5%E4%BD%9C%E6%B5%81">5. Skills：可复用的工作流</a></li>
+<li><a href="#6-%E4%B8%89%E9%A1%B9%E8%AF%BE%E5%90%8E%E4%BD%9C%E4%B8%9A">6. 三项课后作业</a></li>
+<li><a href="#7-%E6%8F%90%E4%BA%A4%E6%A3%80%E6%9F%A5%E6%B8%85%E5%8D%95">7. 提交检查清单</a></li>
+<li><a href="#8-%E5%AE%98%E6%96%B9%E5%8F%82%E8%80%83">8. 官方参考</a></li>
+</ul>
+</section>
+<hr>
+<h2 id="1-课程要解决的问题">1. 课程要解决的问题</h2>
+<p>课堂笔记经常散落在聊天记录、桌面文件、截图和多个文件夹里。短期看只是“不好找”，长期看会造成更严重的问题：</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>常见困境</th>
+<th>可能后果</th>
+<th>本课程的对策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文件分散、命名混乱</td>
+<td>复习时无法快速定位知识点</td>
+<td>用固定目录和统一 Markdown 模板归档</td>
+</tr>
+<tr>
+<td>多次修改后覆盖原稿</td>
+<td>无法找回早期思路和推导</td>
+<td>用 Git 提交保存每次变化</td>
+</tr>
+<tr>
+<td>只存在本地电脑</td>
+<td>换设备后难以访问，也不方便分享</td>
+<td>用 GitHub 云端仓库同步</td>
+</tr>
+<tr>
+<td>直接修改主分支</td>
+<td>错误内容直接影响正式版本</td>
+<td>用分支和 Pull Request 先审查、再合并</td>
+</tr>
+<tr>
+<td>每次都重复输入长提示词</td>
+<td>输出风格和步骤不稳定</td>
+<td>把高质量流程沉淀为 Skill</td>
+</tr>
+<tr>
+<td>网站发布步骤不透明</td>
+<td>页码、链接和版本经常不一致</td>
+<td>用 GitHub Pages 从同一仓库自动发布</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h3 id="本课程的目标">本课程的目标</h3>
+<p>把“记笔记”升级为一条完整的信息管线：</p>
+<pre lang="text" class="notranslate"><code class="notranslate">课堂输入 → Markdown 整理 → Git 提交 → 分支审查 → Pages 发布 → 复习与迭代
+</code></pre>
+<blockquote>
+<p><strong>判断是否学会：</strong> 你能在不安装 Git 的情况下，通过网页完成建库、上传、修改和发布；也能说明提交、分支、README 与 Pages 之间的关系。</p>
+</blockquote>
+<hr>
+<h2 id="2-github-核心概念">2. GitHub 核心概念</h2>
+<h3 id="21-一张表理解仓库提交分支与-readme">2.1 一张表理解仓库、提交、分支与 README</h3>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>概念</th>
+<th>一句话定义</th>
+<th>在课程笔记中的作用</th>
+<th>常见误区</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repository（仓库）</td>
+<td>存放文件及其完整版本历史的项目空间</td>
+<td>一个仓库对应一门课程或一类长期知识库</td>
+<td>把“文件夹”当成完整仓库，忽略版本历史</td>
+</tr>
+<tr>
+<td>Commit（提交）</td>
+<td>对某一时刻文件状态的可追溯快照</td>
+<td>每次课后、每次修订形成独立记录</td>
+<td>一次提交塞入多个不相关改动</td>
+</tr>
+<tr>
+<td>Branch（分支）</td>
+<td>指向一条提交历史的可移动名称</td>
+<td>在副本上修改笔记，审查后合并</td>
+<td>以为分支会复制整个电脑目录</td>
+</tr>
+<tr>
+<td>README</td>
+<td>仓库首页说明文档</td>
+<td>告诉读者仓库用途、结构和入口</td>
+<td>只写标题，没有目录和使用方法</td>
+</tr>
+<tr>
+<td>GitHub Pages</td>
+<td>从仓库内容自动发布的静态网站</td>
+<td>把 Markdown 笔记变成可浏览网页</td>
+<td>改完文件后忘记等待自动构建</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h3 id="22-提交知识库的时间胶囊">2.2 提交：知识库的“时间胶囊”</h3>
+<p>一次提交通常包含：</p>
+<ol>
+<li><strong>文件变化</strong>：新增、修改或删除的内容。</li>
+<li><strong>提交信息</strong>：这次改了什么、为什么改。</li>
+<li><strong>作者与时间</strong>：谁在什么时候完成修改。</li>
+<li><strong>父提交</strong>：它从哪一版发展而来。</li>
+</ol>
+<p>推荐使用清晰、可扫描的提交信息：</p>
+<pre lang="text" class="notranslate"><code class="notranslate">docs: 添加第 01 讲人工智能概述
+notes: 补充梯度下降公式与例题
+fix: 修正课程日期和章节链接
+</code></pre>
+<p>不推荐：</p>
+<pre lang="text" class="notranslate"><code class="notranslate">update
+修改一下
+final-final-2
+</code></pre>
+<h3 id="23-分支先实验再合并">2.3 分支：先实验，再合并</h3>
+<pre lang="text" class="notranslate"><code class="notranslate">main       A---B---------F
+                \       /
+notes/week2      C---D-E
+</code></pre>
+<ul>
+<li><code class="notranslate">main</code>：稳定版本，Pages 通常从这里发布。</li>
+<li><code class="notranslate">notes/week2</code>：用于本次笔记修改。</li>
+<li><code class="notranslate">F</code>：审查通过后产生的合并提交。</li>
+</ul>
+<p>个人课程仓库可以暂时直接在 <code class="notranslate">main</code> 上小步提交；涉及多人协作、重写结构或大段内容时，建议使用分支和 Pull Request。</p>
+<h3 id="24-readme仓库的门面和使用说明">2.4 README：仓库的门面和使用说明</h3>
+<p>一个合格的 README 至少应说明：</p>
+<ul>
+<li>这个仓库解决什么问题；</li>
+<li>目录如何组织；</li>
+<li>笔记采用什么命名与格式规范；</li>
+<li>如何提交新笔记；</li>
+<li>网站入口在哪里；</li>
+<li>哪些内容不能公开。</li>
+</ul>
+<hr>
+<h2 id="3-网页端建库与上传笔记">3. 网页端建库与上传笔记</h2>
+<p>这一节完全在浏览器中完成，不需要安装 Git。</p>
+<h3 id="31-新建公开仓库">3.1 新建公开仓库</h3>
+<ol>
+<li>
+<p>登录 GitHub，打开 <a href="https://github.com/new">创建仓库页面</a>。</p>
+</li>
+<li>
+<p>在 <strong>Repository name</strong> 中填写规范名称，例如 <code class="notranslate">ai-course-notes</code>。</p>
+</li>
+<li>
+<p>在 <strong>Description</strong> 中写明用途，例如：</p>
+<blockquote>
+<p>人工智能课程课堂笔记与学习归档，使用 Markdown 管理并保留修改历史。</p>
+</blockquote>
+</li>
+<li>
+<p>选择 <strong>Public</strong>，让 GitHub Pages 和课程分享可以直接访问。</p>
+</li>
+<li>
+<p>勾选 <strong>Add a README file</strong>，为仓库建立首页。</p>
+</li>
+<li>
+<p>在 <strong>Choose a license</strong> 中选择合适许可证；不确定时可先留空。</p>
+</li>
+<li>
+<p>点击 <strong>Create repository</strong>。</p>
+</li>
+</ol>
+<blockquote>
+<p><strong>命名建议：</strong> 使用小写英文、数字和连字符，例如 <code class="notranslate">ai-course-notes</code>、<code class="notranslate">machine-learning-notes</code>。避免空格、中文文件名和含糊名称。</p>
+</blockquote>
+<h3 id="32-上传已经写好的-markdown-文件">3.2 上传已经写好的 Markdown 文件</h3>
+<ol>
+<li>进入仓库首页，点击 <strong>Add file → Upload files</strong>。</li>
+<li>将 <code class="notranslate">.md</code> 文件拖入页面，或点击 <strong>choose your files</strong>。</li>
+<li>等待上传完成，在 <strong>Commit changes</strong> 区域填写提交说明。</li>
+<li>选择提交到 <code class="notranslate">main</code>，或新建分支后发起 Pull Request。</li>
+<li>点击 <strong>Commit changes</strong>。</li>
+</ol>
+<p>如果笔记包含图片，建议同时建立：</p>
+<pre lang="text" class="notranslate"><code class="notranslate">assets/
+└── images/
+    └── week-01-model.png
+</code></pre>
+<p>Markdown 中可使用相对路径：</p>
+<div class="highlight highlight-text-md"><pre class="notranslate"><span class="pl-s">![</span>神经网络结构<span class="pl-s">]</span><span class="pl-s">(</span><span class="pl-corl">../assets/images/week-01-model.png</span><span class="pl-s">)</span></pre></div>
+<h3 id="33-直接在网页中新建笔记">3.3 直接在网页中新建笔记</h3>
+<ol>
+<li>
+<p>点击 <strong>Add file → Create new file</strong>。</p>
+</li>
+<li>
+<p>在文件名输入框中输入路径，例如：</p>
+<pre lang="text" class="notranslate"><code class="notranslate">notes/2026-12-10-人工智能概述.md
+</code></pre>
+</li>
+<li>
+<p>输入 Markdown 正文。</p>
+</li>
+<li>
+<p>使用 <strong>Preview</strong> 检查标题、表格、代码块和公式。</p>
+</li>
+<li>
+<p>填写提交说明并点击 <strong>Commit changes</strong>。</p>
+</li>
+</ol>
+<p>在文件名中输入 <code class="notranslate">/</code> 会自动创建子目录，因此不需要先单独建文件夹。</p>
+<h3 id="34-修改回滚与查看历史">3.4 修改、回滚与查看历史</h3>
+<ul>
+<li><strong>修改文件：</strong> 打开文件，点击右上角铅笔图标，编辑后提交。</li>
+<li><strong>查看全部历史：</strong> 点击仓库页面的 <strong>Commits</strong>。</li>
+<li><strong>查看单文件历史：</strong> 打开文件后点击 <strong>History</strong>。</li>
+<li><strong>比较改动：</strong> 在提交或 Pull Request 页面查看红色删除行与绿色新增行。</li>
+<li><strong>恢复旧版本：</strong> 优先使用普通 Git 提交反向修改，并说明原因；不要直接删除整个仓库。</li>
+</ul>
+<h3 id="35-发布为-github-pages-网站">3.5 发布为 GitHub Pages 网站</h3>
+<ol>
+<li>
+<p>确认仓库根目录有 <code class="notranslate">index.md</code> 或 <code class="notranslate">index.html</code>。</p>
+</li>
+<li>
+<p>打开仓库 <strong>Settings → Pages</strong>。</p>
+</li>
+<li>
+<p>在 <strong>Build and deployment</strong> 中选择 <strong>Deploy from a branch</strong>。</p>
+</li>
+<li>
+<p>选择分支 <code class="notranslate">main</code> 和目录 <code class="notranslate">/(root)</code>。</p>
+</li>
+<li>
+<p>点击 <strong>Save</strong>，等待部署完成。</p>
+</li>
+<li>
+<p>访问：</p>
+<pre lang="text" class="notranslate"><code class="notranslate">https://&lt;你的用户名&gt;.github.io/&lt;仓库名&gt;/
+</code></pre>
+</li>
+</ol>
+<blockquote>
+<p>Pages 首次发布可能需要几分钟。若页面仍是旧内容，可刷新、检查 Actions 状态，或等待缓存更新。</p>
+</blockquote>
+<h3 id="36-推荐的仓库结构">3.6 推荐的仓库结构</h3>
+<pre lang="text" class="notranslate"><code class="notranslate">ai-course-notes/
+├── README.md
+├── index.md
+├── notes/
+│   ├── README.md
+│   └── 2026-12-10-人工智能概述.md
+├── templates/
+│   └── lecture-note.md
+└── assets/
+    └── images/
+</code></pre>
+<hr>
+<h2 id="4-deepseek-api-与-codex-cli">4. DeepSeek API 与 Codex CLI</h2>
+<blockquote>
+<p><strong>版本提示：</strong> 本节在 2026-12-10 使用 Codex CLI <code class="notranslate">0.149.0-alpha.4</code> 核对，并查阅 DeepSeek 官方 API 文档。产品迭代较快，执行前请先查看最新版帮助。</p>
+</blockquote>
+<h3 id="41-先理解两件不同的事">4.1 先理解两件不同的事</h3>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>组件</th>
+<th>负责什么</th>
+<th>典型用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DeepSeek API</td>
+<td>提供模型推理接口</td>
+<td>摘要、问答、分类、生成初稿</td>
+</tr>
+<tr>
+<td>Codex CLI</td>
+<td>在终端中让编码代理读写文件、运行命令、检查代码与文档</td>
+<td>生成笔记骨架、检查 Markdown、批量整理、运行 Git 命令</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>把第三方模型接入 Codex CLI 时，问题不只是“API Key 能不能用”，还要确认两边的<strong>接口协议</strong>是否一致。</p>
+<h3 id="42-获取并保存-deepseek-api-key">4.2 获取并保存 DeepSeek API Key</h3>
+<ol>
+<li>登录 <a href="https://platform.deepseek.com/" rel="nofollow">DeepSeek 开放平台</a>。</li>
+<li>打开 <a href="https://platform.deepseek.com/api_keys" rel="nofollow">API Keys 页面</a>。</li>
+<li>创建密钥，并立即保存到安全位置。</li>
+<li>不要把密钥直接写入 Markdown、Git 提交或公开仓库。</li>
+</ol>
+<p>macOS/Linux 当前终端中可临时设置：</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-k">export</span> DEEPSEEK_API_KEY=<span class="pl-s"><span class="pl-pds">"</span>你的密钥<span class="pl-pds">"</span></span></pre></div>
+<p>验证变量是否已加载，但不要打印完整密钥：</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c1">test</span> -n <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$DEEPSEEK_API_KEY</span><span class="pl-pds">"</span></span> <span class="pl-k">&amp;&amp;</span> <span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>DEEPSEEK_API_KEY is set<span class="pl-pds">"</span></span></pre></div>
+<h3 id="43-先用-curl-验证-deepseek-api">4.3 先用 curl 验证 DeepSeek API</h3>
+<p>DeepSeek 官方文档提供的 OpenAI 兼容 Chat Completions 端点：</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">curl https://api.deepseek.com/chat/completions \
+  -H <span class="pl-s"><span class="pl-pds">"</span>Content-Type: application/json<span class="pl-pds">"</span></span> \
+  -H <span class="pl-s"><span class="pl-pds">"</span>Authorization: Bearer <span class="pl-smi">$DEEPSEEK_API_KEY</span><span class="pl-pds">"</span></span> \
+  -d <span class="pl-s"><span class="pl-pds">'</span>{</span>
+<span class="pl-s">    "model": "deepseek-flash",</span>
+<span class="pl-s">    "messages": [</span>
+<span class="pl-s">      {</span>
+<span class="pl-s">        "role": "system",</span>
+<span class="pl-s">        "content": "你是课程笔记助手。"</span>
+<span class="pl-s">      },</span>
+<span class="pl-s">      {</span>
+<span class="pl-s">        "role": "user",</span>
+<span class="pl-s">        "content": "用三句话概括人工智能课程笔记的归档原则。"</span>
+<span class="pl-s">      }</span>
+<span class="pl-s">    ],</span>
+<span class="pl-s">    "stream": false</span>
+<span class="pl-s">  }<span class="pl-pds">'</span></span></pre></div>
+<p>当前官方文档列出的常用模型名包括：</p>
+<ul>
+<li><code class="notranslate">deepseek-flash</code>：官方建议的通用模型名，目前由 DeepSeek-V4.1-Flash-1017 提供服务。</li>
+<li><code class="notranslate">deepseek-v4-pro</code>：面向更高能力需求的模型。</li>
+</ul>
+<p>如果返回 <code class="notranslate">401</code>，先检查 API Key；如果返回 <code class="notranslate">404</code>，检查 URL；如果超时，检查网络、代理、DNS 和账户状态。</p>
+<h3 id="44-codex-cli-基础检查">4.4 Codex CLI 基础检查</h3>
+<p>先确认 CLI 可用：</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">codex --version
+codex login status
+codex doctor</pre></div>
+<p>如果使用 ChatGPT 账户登录：</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">codex login</pre></div>
+<p>如果使用标准 OpenAI API Key：</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c1">printf</span> <span class="pl-s"><span class="pl-pds">'</span>%s\n<span class="pl-pds">'</span></span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-smi">$OPENAI_API_KEY</span><span class="pl-pds">"</span></span> <span class="pl-k">|</span> codex login --with-api-key</pre></div>
+<blockquote>
+<p><strong>注意：</strong> ChatGPT 登录、OpenAI API Key、第三方 DeepSeek API Key 是三种不同认证方式。不要以为执行了 <code class="notranslate">codex login</code> 就自动获得了 DeepSeek 的访问权限。</p>
+</blockquote>
+<h3 id="45-配置自定义模型提供方">4.5 配置自定义模型提供方</h3>
+<p>全局配置文件通常位于：</p>
+<pre lang="text" class="notranslate"><code class="notranslate">~/.codex/config.toml
+</code></pre>
+<p>当前 Codex CLI 的自定义提供方使用 <code class="notranslate">wire_api = "responses"</code>。如果上游网关提供 Responses 兼容接口，可参考：</p>
+<div class="highlight highlight-source-toml"><pre class="notranslate"><span class="pl-smi">model</span> = <span class="pl-s"><span class="pl-pds">"</span>deepseek-flash<span class="pl-pds">"</span></span>
+<span class="pl-smi">model_provider</span> = <span class="pl-s"><span class="pl-pds">"</span>deepseek-gateway<span class="pl-pds">"</span></span>
+
+[<span class="pl-en">model_providers</span>.<span class="pl-en">deepseek-gateway</span>]
+<span class="pl-smi">name</span> = <span class="pl-s"><span class="pl-pds">"</span>DeepSeek via Responses-compatible gateway<span class="pl-pds">"</span></span>
+<span class="pl-smi">base_url</span> = <span class="pl-s"><span class="pl-pds">"</span>https://your-compatible-gateway.example/v1<span class="pl-pds">"</span></span>
+<span class="pl-smi">env_key</span> = <span class="pl-s"><span class="pl-pds">"</span>DEEPSEEK_API_KEY<span class="pl-pds">"</span></span>
+<span class="pl-smi">wire_api</span> = <span class="pl-s"><span class="pl-pds">"</span>responses<span class="pl-pds">"</span></span></pre></div>
+<p>字段说明：</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>字段</th>
+<th>作用</th>
+<th>注意点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">model</code></td>
+<td>请求使用的模型名</td>
+<td>必须与提供方实际支持的模型 ID 一致</td>
+</tr>
+<tr>
+<td><code class="notranslate">model_provider</code></td>
+<td>选择哪个提供方</td>
+<td>要与下方表名一致</td>
+</tr>
+<tr>
+<td><code class="notranslate">base_url</code></td>
+<td>API 基础地址</td>
+<td>不要反复拼接 <code class="notranslate">/responses</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">env_key</code></td>
+<td>从哪个环境变量读取密钥</td>
+<td>不把密钥明文写入配置</td>
+</tr>
+<tr>
+<td><code class="notranslate">wire_api</code></td>
+<td>Codex 使用的协议</td>
+<td>当前版本只接受 <code class="notranslate">responses</code></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>保存后验证配置：</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">codex --strict-config <span class="pl-c1">exec</span> --skip-git-repo-check \
+  <span class="pl-s"><span class="pl-pds">"</span>只回复 OK，不要执行其他操作。<span class="pl-pds">"</span></span></pre></div>
+<h3 id="46-关键兼容性问题deepseek-不能直接套用旧教程">4.6 关键兼容性问题：DeepSeek 不能直接套用旧教程</h3>
+<p>很多旧教程会写：</p>
+<div class="highlight highlight-source-toml"><pre class="notranslate"><span class="pl-smi">wire_api</span> = <span class="pl-s"><span class="pl-pds">"</span>chat<span class="pl-pds">"</span></span></pre></div>
+<p>但当前 Codex CLI 会直接报错：</p>
+<pre lang="text" class="notranslate"><code class="notranslate">`wire_api = "chat"` is no longer supported.
+How to fix: set `wire_api = "responses"` in your provider config.
+</code></pre>
+<p>同时，DeepSeek 官方文档当前主要展示的是 OpenAI 兼容的 <code class="notranslate">/chat/completions</code> 接口，而不是 Responses API。因此：</p>
+<ul>
+<li>不要把旧版 <code class="notranslate">wire_api = "chat"</code> 配置直接用于当前 Codex CLI。</li>
+<li>不要假设 <code class="notranslate">base_url = "https://api.deepseek.com"</code> 就能自动完成协议转换。</li>
+<li>若要让 Codex CLI 调用 DeepSeek，应使用明确提供 Responses 兼容端点的网关或适配层，并单独验证。</li>
+<li>没有兼容网关时，推荐把 DeepSeek 用于普通 API 摘要/问答，把 Codex CLI 用于原生支持的模型与本地工程任务。</li>
+</ul>
+<h3 id="47-常见踩坑与排查表">4.7 常见踩坑与排查表</h3>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>现象</th>
+<th>常见原因</th>
+<th>处理方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">wire_api = "chat"</code> 报错</td>
+<td>Codex CLI 已移除该协议</td>
+<td>改用 Responses 兼容端点，或不要强行接入</td>
+</tr>
+<tr>
+<td><code class="notranslate">401 Unauthorized</code></td>
+<td>密钥缺失、失效或环境变量未加载</td>
+<td>重新 <code class="notranslate">export</code>，确认当前终端和子进程可读取</td>
+</tr>
+<tr>
+<td><code class="notranslate">404 Not Found</code></td>
+<td>Base URL 或模型名错误</td>
+<td>使用 API 根地址，核对官方模型 ID</td>
+</tr>
+<tr>
+<td>连接超时</td>
+<td>DNS、代理、防火墙或服务不可达</td>
+<td>先用 <code class="notranslate">curl</code> 检查，再检查代理和网络</td>
+</tr>
+<tr>
+<td>配置未生效</td>
+<td>编辑了错误文件或旧 profile</td>
+<td>检查 <code class="notranslate">CODEX_HOME</code>、<code class="notranslate">config.toml</code> 和启动参数</td>
+</tr>
+<tr>
+<td>自动运行危险命令</td>
+<td>未理解代理权限范围</td>
+<td>使用只读/工作区沙箱，审查后再放开权限</td>
+</tr>
+<tr>
+<td>密钥出现在提交中</td>
+<td>把密钥写进了配置、脚本或笔记</td>
+<td>立即撤销并重建密钥，清理历史</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h3 id="48-非交互运行示例">4.8 非交互运行示例</h3>
+<p>Codex CLI 可用于一次性的文档检查：</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">codex <span class="pl-c1">exec</span> --skip-git-repo-check \
+  <span class="pl-s"><span class="pl-pds">"</span>检查当前目录中的 Markdown：标题层级是否连续、链接是否明显失效，并输出问题清单。<span class="pl-pds">"</span></span></pre></div>
+<p>用于自动化时，应把敏感配置放在环境变量或平台 Secret 中，不要把真实密钥写入仓库。</p>
+<hr>
+<h2 id="5-skills可复用的工作流">5. Skills：可复用的工作流</h2>
+<h3 id="51-skill-是什么">5.1 Skill 是什么</h3>
+<p>Skill 是一套可重复使用、可发现的工作流说明。它通常由一个目录和 <code class="notranslate">SKILL.md</code> 组成，可以有选择地附带参考资料、脚本和模板。</p>
+<p>普通提示词解决“这一次怎么做”；Skill 解决“以后每次怎样稳定地做”。</p>
+<pre lang="text" class="notranslate"><code class="notranslate">course-note-skill/
+├── SKILL.md
+├── references/
+│   └── markdown-style.md
+├── scripts/
+│   └── check_note.py
+└── assets/
+    └── note-template.md
+</code></pre>
+<h3 id="52-skillmd-的基本结构">5.2 SKILL.md 的基本结构</h3>
+<div class="highlight highlight-text-md"><pre class="notranslate"><span class="pl-s">---</span>
+<span class="pl-ent">name</span>: <span class="pl-s">course-note</span>
+<span class="pl-ent">description</span>: <span class="pl-s">将课堂记录整理为结构一致、适合 GitHub Pages 的课程笔记</span>
+<span class="pl-s">---</span>
+
+<span class="pl-mh"># <span class="pl-en">Course Note Workflow</span></span>
+
+<span class="pl-mh">## <span class="pl-en">输入</span></span>
+
+<span class="pl-v">-</span> 课程主题
+<span class="pl-v">-</span> 课堂原始记录
+<span class="pl-v">-</span> 本次学习目标
+
+<span class="pl-mh">## <span class="pl-en">输出</span></span>
+
+<span class="pl-s">1</span><span class="pl-v">.</span> 创建 <span class="pl-s">`</span><span class="pl-c1">notes/YYYY-MM-DD-主题.md</span><span class="pl-s">`</span>
+<span class="pl-s">2</span><span class="pl-v">.</span> 包含概念、例题、疑问、总结和参考链接
+<span class="pl-s">3</span><span class="pl-v">.</span> 检查 Markdown 标题层级与链接
+
+<span class="pl-mh">## <span class="pl-en">禁止</span></span>
+
+<span class="pl-v">-</span> 不编造课堂信息
+<span class="pl-v">-</span> 不提交密钥、个人信息或未授权材料</pre></div>
+<h3 id="53-安装与调用">5.3 安装与调用</h3>
+<p>用户级 Skill 通常放在 Skill 目录中，例如：</p>
+<pre lang="text" class="notranslate"><code class="notranslate">$CODEX_HOME/skills/course-note/SKILL.md
+</code></pre>
+<p>调用时可以明确写出 Skill 名称：</p>
+<pre lang="text" class="notranslate"><code class="notranslate">使用 $course-note 整理今天的课堂记录，并生成 GitHub Pages 兼容的 Markdown。
+</code></pre>
+<p>Skill 应保持职责单一。一个 Skill 负责“课程笔记整理”，另一个负责“链接检查”，比一个巨大的万能 Skill 更容易维护。</p>
+<h3 id="54-skill-与普通提示词的对比">5.4 Skill 与普通提示词的对比</h3>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>对比项</th>
+<th>普通提示词</th>
+<th>Skill</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>生命周期</td>
+<td>通常只影响当前对话</td>
+<td>可长期复用</td>
+</tr>
+<tr>
+<td>组织方式</td>
+<td>一段临时文字</td>
+<td>目录、说明、模板、脚本</td>
+</tr>
+<tr>
+<td>一致性</td>
+<td>依赖每次重新描述</td>
+<td>固定步骤和输出规范</td>
+</tr>
+<tr>
+<td>可发现性</td>
+<td>需要用户再次输入</td>
+<td>可按名称或任务自动匹配</td>
+</tr>
+<tr>
+<td>适合任务</td>
+<td>一次性问答、即时改写</td>
+<td>反复执行的笔记、审查、发布流程</td>
+</tr>
+<tr>
+<td>维护成本</td>
+<td>低，但难复用</td>
+<td>初期较高，长期更稳定</td>
+</tr>
+<tr>
+<td>风险边界</td>
+<td>主要是提示词歧义</td>
+<td>还需审查脚本、资源和工具权限</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h3 id="55-什么时候该升级为-skill">5.5 什么时候该升级为 Skill</h3>
+<p>当一项任务满足以下任意两项时，适合沉淀为 Skill：</p>
+<ul>
+<li>每周或每节课都会重复；</li>
+<li>输入、步骤和输出格式基本稳定；</li>
+<li>经常漏掉检查项；</li>
+<li>需要附带模板或验证脚本；</li>
+<li>对多人或多次运行的一致性要求较高。</li>
+</ul>
+<hr>
+<h2 id="6-三项课后作业">6. 三项课后作业</h2>
+<h3 id="作业一建立课程笔记仓库">作业一：建立课程笔记仓库</h3>
+<p><strong>目标：</strong> 独立完成公开仓库与基础目录设计。</p>
+<p><strong>必须提交：</strong></p>
+<ul>
+<li>一个公开 GitHub 仓库，名称建议为 <code class="notranslate">ai-course-notes</code>；</li>
+<li>包含用途说明的仓库简介；</li>
+<li>根目录 <code class="notranslate">README.md</code>；</li>
+<li><code class="notranslate">notes/README.md</code> 笔记索引；</li>
+<li>至少 1 篇结构完整、不少于 500 字的课程笔记。</li>
+</ul>
+<p><strong>合格标准：</strong></p>
+<ul>
+<li>文件名无空格，Markdown 标题层级清晰；</li>
+<li>README 能说明目录结构和提交方式；</li>
+<li>不使用“未命名文件”“新建文本文档”等临时名称。</li>
+</ul>
+<h3 id="作业二用分支完成一次可追溯更新">作业二：用分支完成一次可追溯更新</h3>
+<p><strong>目标：</strong> 理解提交、分支和 Pull Request 的关系。</p>
+<p><strong>必须提交：</strong></p>
+<ul>
+<li>新建分支，例如 <code class="notranslate">notes/week-02</code>；</li>
+<li>在新分支添加或修改一篇 Markdown 笔记；</li>
+<li>发起 Pull Request，并在描述中写明修改目的；</li>
+<li>合并后提供：
+<ul>
+<li>分支链接；</li>
+<li>Pull Request 链接；</li>
+<li>一条提交历史链接。</li>
+</ul>
+</li>
+</ul>
+<p><strong>合格标准：</strong></p>
+<ul>
+<li>至少 2 次有意义的提交；</li>
+<li>提交信息能说明具体改动；</li>
+<li>能从历史中清楚看出“改了什么、为什么改、何时合并”。</li>
+</ul>
+<h3 id="作业三完成-ai-辅助笔记与发布说明">作业三：完成 AI 辅助笔记与发布说明</h3>
+<p><strong>目标：</strong> 验证 AI 工具链、沉淀可复用流程，并发布最终网页。</p>
+<p><strong>必须提交：</strong></p>
+<ul>
+<li>DeepSeek API 的一次成功请求记录；若 Codex CLI 与 DeepSeek 存在协议不兼容，提交一份问题定位与原因说明；</li>
+<li>Codex CLI 的环境检查结果，至少包含版本、登录状态或配置验证结果；</li>
+<li>一份自定义 Skill 的 <code class="notranslate">SKILL.md</code>，用于整理或检查课程笔记；</li>
+<li>配置完成后的 GitHub Pages 页面链接。</li>
+</ul>
+<p><strong>脱敏要求：</strong></p>
+<ul>
+<li>截图中遮住 API Key、Cookie、Token 和个人隐私；</li>
+<li>不提交 <code class="notranslate">.env</code>、密钥文件或完整认证响应；</li>
+<li>配置示例使用环境变量，不直接写真实值。</li>
+</ul>
+<p><strong>合格标准：</strong></p>
+<ul>
+<li>能区分 DeepSeek API、ChatGPT 登录和 Codex CLI 自定义提供方；</li>
+<li>能说明为什么当前 Codex CLI 不接受 <code class="notranslate">wire_api = "chat"</code>；</li>
+<li>Skill 有明确输入、步骤、输出和禁止事项；</li>
+<li>Pages 页面可以访问，Markdown 表格、代码块和列表显示正常。</li>
+</ul>
+<hr>
+<h2 id="7-提交检查清单">7. 提交检查清单</h2>
+<p>提交前逐项勾选：</p>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> 仓库为 <strong>Public</strong>，名称和简介清楚说明用途。</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> 根目录有 <code class="notranslate">README.md</code>，网页首页有 <code class="notranslate">index.md</code>。</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> <code class="notranslate">notes/</code>、<code class="notranslate">templates/</code> 和图片目录结构清楚。</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> 至少一篇 Markdown 笔记包含标题、目标、正文、总结和参考资料。</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> 所有标题层级从 <code class="notranslate">#</code> 到 <code class="notranslate">##</code>、<code class="notranslate">###</code> 连续递减，没有跳级。</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> 表格在 GitHub 预览中完整显示，没有断裂列。</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> 代码块标注了语言，例如 <code class="notranslate">bash</code>、<code class="notranslate">toml</code>、<code class="notranslate">markdown</code>。</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> 相对链接和图片路径在 GitHub 与 Pages 中都能打开。</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> 提交信息说明了具体改动，而不是只写 <code class="notranslate">update</code>。</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> 至少完成一次分支修改、Pull Request 和合并。</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> 已检查 <strong>Commits</strong> 和单文件 <strong>History</strong>。</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> 没有 API Key、密码、Cookie、Token、手机号或邮箱等敏感信息。</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> DeepSeek 与 Codex CLI 的配置结果经过实际验证。</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> Codex CLI 不兼容项已如实记录，没有照抄旧教程。</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> Skill 包含清晰适用范围、执行步骤和安全边界。</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> GitHub Pages 返回正常，手机和电脑宽度下均可阅读。</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> 最终网页链接、仓库链接和提交历史链接均已提交。</li>
+</ul>
+<hr>
+<h2 id="8-官方参考">8. 官方参考</h2>
+<ul>
+<li><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository">GitHub：创建新仓库</a></li>
+<li><a href="https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository">GitHub：在网页中添加文件</a></li>
+<li><a href="https://docs.github.com/en/pages">GitHub Pages 官方文档</a></li>
+<li><a href="https://developers.openai.com/codex/cli/" rel="nofollow">OpenAI Codex CLI 官方文档</a></li>
+<li><a href="https://developers.openai.com/codex/concepts/customization#skills" rel="nofollow">OpenAI Codex 自定义与 Skills</a></li>
+<li><a href="https://api-docs.deepseek.com/" rel="nofollow">DeepSeek API 首次调用指南</a></li>
+<li><a href="https://platform.deepseek.com/api_keys" rel="nofollow">DeepSeek API Keys</a></li>
+</ul>
+<hr>
+<blockquote>
+<p><strong>归档原则：</strong> 小步提交、说明原因、及时发布、保留历史。<br>
+<strong>AI 使用原则：</strong> 让模型提高整理效率，但事实、引用、安全和最终判断仍由学习者负责。</p>
+</blockquote>
+<p><em>文档版本：2026-12-10 · 适用于 GitHub Markdown 与 GitHub Pages 静态预览</em></p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>GitHub Notes Studio</strong>
+      <p>小步提交，说明原因，及时发布，保留历史。</p>
+    </div>
+    <div class="footer-meta">
+      <span>AI Course · 2026</span>
+      <a href="#top">回到顶部 ↑</a>
+    </div>
+  </footer>
+
+  <button class="back-to-top" type="button" aria-label="回到页面顶部">↑</button>
+  <script>
+    (() => {
+      const bar = document.getElementById("reading-progress-bar");
+      const backToTop = document.querySelector(".back-to-top");
+      const update = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+        bar.style.transform = `scaleX(${ratio})`;
+        backToTop.classList.toggle("is-visible", window.scrollY > 700);
+      };
+      window.addEventListener("scroll", update, { passive: true });
+      backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+      update();
+    })();
+  </script>
+</body>
+</html>
