@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI4S 农学科研项目：基于 19 篇近十年文献，分析外源硒肥的作物吸收、形态转化、施用效率、土壤生态效应与下一代设计。">
+  <meta name="theme-color" content="#173d2f">
+  <title>外源硒肥 · AI4S 农学科研证据图谱</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="外源硒肥 AI4S 项目首页">
+        <span class="brand-symbol" aria-hidden="true">
+          <svg viewBox="0 0 48 48">
+            <path d="M24 39V14"/>
+            <path d="M24 22c-7 0-11-4-11-10 7 0 11 4 11 10Z"/>
+            <path d="M24 29c7 0 11-4 11-10-7 0-11 4-11 10Z"/>
+            <circle cx="24" cy="8" r="3"/>
+            <path d="M13 40h22"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>Se-Agro Evidence Lab</strong>
+          <small>AI4S · 农学科研工作流</small>
+        </span>
+      </a>
+      <nav class="top-nav" aria-label="主要导航">
+        <a href="#questions">研究问题</a>
+        <a href="#workflow">工作流</a>
+        <a href="#evidence">证据图谱</a>
+        <a href="#fertilizers">硒肥比较</a>
+        <a href="#soil">土壤生态</a>
+        <a href="#future">下一代设计</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="field-orbit orbit-one"></div>
+      <div class="field-orbit orbit-two"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span>AI4S · 农学科研</span><span>外源硒肥证据图谱</span></p>
+          <h1>让作物富硒，<br><em>也让土壤可持续。</em></h1>
+          <p class="hero-lead">围绕硒生物强化、硒形态转化、施用策略与土壤生态效应，将 19 篇近十年核心文献沉淀为可复用的 SKILL、可审计的证据数据和可交互的课程报告。</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#evidence">探索证据图谱 <span aria-hidden="true">↘</span></a>
+            <a class="button button-ghost" href="./REPORT.md">阅读完整报告</a>
+          </div>
+          <div class="hero-tags" aria-label="研究关键词">
+            <span>硒生物强化</span><span>硒形态</span><span>亚硒酸盐/硒酸盐</span><span>纳米硒</span><span>微生物硒</span><span>根际微生物</span>
+          </div>
+        </div>
+
+        <div class="hero-figure" aria-labelledby="hero-figure-title">
+          <div class="figure-header">
+            <div>
+              <span class="figure-kicker">SEO → CROP → SOIL</span>
+              <h2 id="hero-figure-title">从文献到决策证据</h2>
+            </div>
+            <span class="verified-pill"><i></i>19 篇核心文献</span>
+          </div>
+          <div class="hero-lab">
+            <svg viewBox="0 0 620 400" role="img" aria-labelledby="agri-title agri-desc">
+              <title id="agri-title">硒肥农学证据路径示意图</title>
+              <desc id="agri-desc">从硒肥类型、作物吸收、形态转化到土壤生态与下一代设计的研究路径。</desc>
+              <defs>
+                <linearGradient id="field-gradient" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0" stop-color="#f3c14d"/>
+                  <stop offset="0.5" stop-color="#69b96d"/>
+                  <stop offset="1" stop-color="#3a9ed7"/>
+                </linearGradient>
+                <pattern id="grain-grid" width="26" height="26" patternUnits="userSpaceOnUse">
+                  <path d="M26 0H0v26" fill="none" stroke="#173d2f" stroke-width="0.6" opacity="0.08"/>
+                </pattern>
+              </defs>
+              <rect width="620" height="400" rx="22" fill="#fffaf0"/>
+              <rect width="620" height="400" rx="22" fill="url(#grain-grid)"/>
+              <path d="M0 318c110-58 195-34 294-54 122-25 214 11 326-48v184H0Z" fill="#e7d3ae" opacity="0.48"/>
+              <path d="M0 346c118-39 220-17 329-35 101-17 188 4 291-30v119H0Z" fill="#8b6545" opacity="0.18"/>
+
+              <g class="lane">
+                <rect x="42" y="52" width="118" height="58" rx="16" fill="#fff"/>
+                <circle cx="65" cy="81" r="9" fill="#e4ad36"/>
+                <text x="82" y="77">外源硒肥</text>
+                <text x="82" y="94" class="svg-small">形态与剂量</text>
+              </g>
+              <path d="M170 81h64" class="flow-line"/>
+              <g class="lane">
+                <rect x="244" y="52" width="128" height="58" rx="16" fill="#fff"/>
+                <circle cx="267" cy="81" r="9" fill="#4d9b61"/>
+                <text x="284" y="77">作物吸收</text>
+                <text x="284" y="94" class="svg-small">转运与富集</text>
+              </g>
+              <path d="M382 81h64" class="flow-line"/>
+              <g class="lane">
+                <rect x="456" y="52" width="122" height="58" rx="16" fill="#fff"/>
+                <circle cx="479" cy="81" r="9" fill="#d85d73"/>
+                <text x="496" y="77">形态转化</text>
+                <text x="496" y="94" class="svg-small">有机硒品质</text>
+              </g>
+
+              <path d="M303 120v56" class="flow-line vertical"/>
+              <g class="lane">
+                <rect x="190" y="188" width="240" height="96" rx="22" fill="#fff"/>
+                <text x="310" y="224" text-anchor="middle" class="svg-title">农艺效率</text>
+                <text x="310" y="248" text-anchor="middle" class="svg-small">时期 · 剂量 · 方式 · 品种</text>
+                <path d="M235 263h150" stroke="url(#field-gradient)" stroke-width="7" stroke-linecap="round"/>
+              </g>
+
+              <path d="M310 294v32" class="flow-line vertical"/>
+              <g class="lane">
+                <rect x="102" y="338" width="168" height="42" rx="14" fill="#fff"/>
+                <text x="186" y="364" text-anchor="middle">根际微生物 · 风险</text>
+              </g>
+              <g class="lane">
+                <rect x="350" y="338" width="168" height="42" rx="14" fill="#fff"/>
+                <text x="434" y="364" text-anchor="middle">纳米/微生物载体</text>
+              </g>
+            </svg>
+          </div>
+          <div class="figure-footer">
+            <span>2015–2025</span>
+            <span>14 摘要核验</span>
+            <strong>5 项研究缺口</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="metric-band" aria-label="核心数据">
+      <div class="metric-inner">
+        <article><span>01</span><strong>19</strong><p>近十年核心文献</p></article>
+        <article><span>02</span><strong>14</strong><p>摘要核验</p></article>
+        <article><span>03</span><strong>2 + 4</strong><p>荟萃分析 + 综述</p></article>
+        <article><span>04</span><strong>13</strong><p>原始研究</p></article>
+      </div>
+    </section>
+
+    <section class="section questions-section" id="questions">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="section-index">01 / RESEARCH QUESTIONS</p>
+          <h2>四个问题，<br>从富硒效率走向生态设计。</h2>
+          <p>项目沿用前两次作业的“检索核验—案例凝练—GitHub/Pages”路径，将问题转化为可编码、可统计、可发布的证据图谱。</p>
+        </div>
+        <div class="question-grid">
+          <article class="question-card card-wheat">
+            <span>Q1</span>
+            <h3>吸收与形态转化</h3>
+            <p>无机硒、有机硒、纳米硒和微生物硒进入作物后，吸收、转运和有机硒转化有何差异？</p>
+          </article>
+          <article class="question-card card-leaf">
+            <span>Q2</span>
+            <h3>富硒效率</h3>
+            <p>叶面、土壤、灌溉施肥、浸种以及时期、剂量和作物品种如何改变最终富硒效率？</p>
+          </article>
+          <article class="question-card card-soil">
+            <span>Q3</span>
+            <h3>土壤生态</h3>
+            <p>短期施硒是否改变根际微生物结构与多样性？长期施硒的残留和生态风险证据是否充分？</p>
+          </article>
+          <article class="question-card card-sky">
+            <span>Q4</span>
+            <h3>下一代设计</h3>
+            <p>如何协同精准剂量、有机硒品质、纳米/微生物载体、环境风险与成本？</p>
+          </article>
+        </div>
+
+        <div class="course-lineage">
+          <div class="lineage-head">
+            <span class="card-label">COURSE LINEAGE</span>
+            <h3>三次作业，一条连续科研链</h3>
+          </div>
+          <div class="lineage-steps">
+            <article><span>01</span><div><strong>深度检索与案例凝练</strong><p>关键词、DOI、研究类型、证据核验层级。</p></div></article>
+            <i aria-hidden="true">→</i>
+            <article><span>02</span><div><strong>GitHub 与 Pages</strong><p>目录、Markdown、版本记录和公开网站。</p></div></article>
+            <i aria-hidden="true">→</i>
+            <article><span>03</span><div><strong>AIGS/AI4S 工作流</strong><p>自建 Skill、调用分析、可视化与结论分层。</p></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section workflow-section" id="workflow">
+      <div class="section-inner">
+        <div class="section-heading section-heading-light">
+          <p class="section-index">02 / SKILL WORKFLOW</p>
+          <h2>先建立工作流，<br>再调用它完成分析。</h2>
+          <p>自建 Skill 明确规定输入字段、证据核验等级、方向性编码、质量门禁和输出格式，防止把研究展望误写成既定结论。</p>
+        </div>
+        <div class="workflow-rail" aria-label="Skill 工作流程">
+          <article><span>01</span><i class="wf-icon icon-search"></i><h3>检索</h3><p>Crossref、Semantic Scholar、出版商摘要</p></article>
+          <article><span>02</span><i class="wf-icon icon-check"></i><h3>核验</h3><p>DOI、年份、摘要等级</p></article>
+          <article><span>03</span><i class="wf-icon icon-code"></i><h3>编码</h3><p>类型、主题、方向性证据</p></article>
+          <article><span>04</span><i class="wf-icon icon-chart"></i><h3>调用 Skill</h3><p>结构校验与证据聚合</p></article>
+          <article><span>05</span><i class="wf-icon icon-publish"></i><h3>发布</h3><p>Markdown + Pages + PR</p></article>
+        </div>
+        <div class="workflow-note">
+          <div><code>metadata_only</code><strong>5 篇</strong><span>只进入覆盖统计，不进入方向性结论</span></div>
+          <div><code>abstract_verified</code><strong>14 篇</strong><span>用于方向性证据编码与解释</span></div>
+          <div><code>long-term field</code><strong>0 篇</strong><span>摘要核验的长期田间生态证据缺口</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section evidence-section" id="evidence">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="section-index">03 / EVIDENCE MAP</p>
+          <h2>19 篇文献，<br>构成怎样的证据版图？</h2>
+        </div>
+
+        <div class="evidence-dashboard">
+          <article class="dashboard-card domain-card">
+            <div class="dashboard-head">
+              <div><span class="card-label">EVIDENCE DOMAINS</span><h3>研究主题覆盖</h3></div>
+              <span class="unit-note">多标签计数</span>
+            </div>
+            <div id="domain-bars" class="bar-list" role="img" aria-label="研究主题覆盖条形图"></div>
+          </article>
+
+          <article class="dashboard-card corpus-card">
+            <div class="dashboard-head">
+              <div><span class="card-label">CORPUS MIX</span><h3>文献类型与核验</h3></div>
+            </div>
+            <div class="donut-wrap">
+              <div class="donut" aria-label="研究类型构成：6 篇综合研究，13 篇原始研究">
+                <div><strong>19</strong><span>studies</span></div>
+              </div>
+              <div class="donut-legend">
+                <p><i class="dot-yellow"></i><span>荟萃分析</span><b>2</b></p>
+                <p><i class="dot-purple"></i><span>综述</span><b>4</b></p>
+                <p><i class="dot-green"></i><span>原始研究</span><b>13</b></p>
+                <hr>
+                <p><i class="dot-blue"></i><span>摘要核验</span><b>14</b></p>
+                <p><i class="dot-muted"></i><span>元数据核验</span><b>5</b></p>
+              </div>
+            </div>
+          </article>
+
+          <article class="dashboard-card direction-card">
+            <div class="dashboard-head">
+              <div><span class="card-label">DIRECTIONAL EVIDENCE</span><h3>方向性证据编码</h3></div>
+              <span class="unit-note">非效应量</span>
+            </div>
+            <div id="direction-bars" class="direction-list"></div>
+          </article>
+        </div>
+
+        <div class="literature-explorer">
+          <div class="explorer-head">
+            <div>
+              <span class="card-label">LITERATURE EXPLORER</span>
+              <h3>检索 19 篇核心文献</h3>
+              <p id="result-count" aria-live="polite">显示 19 / 19 篇文献</p>
+            </div>
+            <div class="explorer-controls">
+              <label>
+                <span>证据主题</span>
+                <select id="domain-filter">
+                  <option value="">全部主题</option>
+                  <option value="uptake_transport">吸收与转运</option>
+                  <option value="speciation_conversion">硒形态转化</option>
+                  <option value="agronomic_efficiency">农艺效率</option>
+                  <option value="soil_ecology">土壤生态</option>
+                  <option value="quality_nutrition">品质与营养</option>
+                  <option value="next_generation">下一代技术</option>
+                </select>
+              </label>
+              <label>
+                <span>研究组</span>
+                <select id="type-filter">
+                  <option value="">全部类型</option>
+                  <option value="synthesis">荟萃分析 / 综述</option>
+                  <option value="primary_study">原始研究</option>
+                </select>
+              </label>
+              <label>
+                <span>核验等级</span>
+                <select id="verify-filter">
+                  <option value="">全部等级</option>
+                  <option value="abstract_verified">摘要核验</option>
+                  <option value="metadata_only">仅元数据</option>
+                </select>
+              </label>
+              <label class="search-field">
+                <span>关键词</span>
+                <input id="text-filter" type="search" placeholder="作物、作者、标题…">
+              </label>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>编号 / 年份</th>
+                  <th>研究</th>
+                  <th>类型与核验</th>
+                  <th>硒肥与施用</th>
+                  <th>主题</th>
+                  <th>关键发现</th>
+                </tr>
+              </thead>
+              <tbody id="literature-body"></tbody>
+            </table>
+          </div>
+          <p class="explorer-empty" id="explorer-empty" hidden>没有符合当前筛选条件的文献。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section fertilizer-section" id="fertilizers">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="section-index">04 / FERTILIZER TRADE-OFFS</p>
+          <h2>没有单一“最好”的硒肥，<br>只有适配的场景。</h2>
+          <p>成本、农艺效率、环境风险和证据成熟度来自课程综合研判矩阵；它们不替代具体作物与土壤条件下的田间试验。</p>
+        </div>
+        <div id="profile-grid" class="profile-grid"></div>
+        <div class="fertilizer-callout">
+          <strong>关键条件性结论</strong>
+          <p>硒酸盐在总体吸收和转运上常更高效；但小麦叶面喷施的籽粒硒结果中，亚硒酸盐可达硒酸盐的 <b>1.5 倍</b>。因此作物、目标组织和施用方式必须一起解释。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section benchmark-section">
+      <div class="section-inner">
+        <div class="section-heading section-heading-light">
+          <p class="section-index">05 / QUANTITATIVE BENCHMARKS</p>
+          <h2>把关键数字放到<br>它真实的语境里。</h2>
+        </div>
+        <div class="benchmark-grid">
+          <article class="benchmark-card benchmark-tea">
+            <span>S04 · 茶树荟萃分析</span>
+            <strong>+484.1%</strong>
+            <h3>叶片硒含量</h3>
+            <p>38 项研究、797 对观测的合并估计；不能直接外推到其他作物。</p>
+          </article>
+          <article class="benchmark-card benchmark-wheat">
+            <span>S06 · 小麦叶面喷施</span>
+            <strong>1.5×</strong>
+            <h3>亚硒酸盐 / 硒酸盐籽粒硒</h3>
+            <p>特定小麦试验中，亚硒酸盐的籽粒硒高于硒酸盐，最优剂量 15 g/ha。</p>
+          </article>
+          <article class="benchmark-card benchmark-organic">
+            <span>S10 · 生菜水培</span>
+            <strong>100%</strong>
+            <h3>地上部有机硒占比</h3>
+            <p>4 μmol/L 亚硒酸盐条件下；硒代蛋氨酸占该处理总硒 90%。</p>
+          </article>
+          <article class="benchmark-card benchmark-microbe">
+            <span>S16 · 豌豆芽苗</span>
+            <strong>+69.86%</strong>
+            <h3>微生物菌肥提高硒含量</h3>
+            <p>特定浸种与叶面策略下，同时改善抗氧化、维生素 C 与蛋白质。</p>
+          </article>
+        </div>
+        <div class="quality-benchmarks">
+          <div><span>茶树氨基酸</span><strong>+7.1%</strong></div>
+          <div><span>可溶性糖</span><strong>+18.2%</strong></div>
+          <div><span>总儿茶素</span><strong>+16.1%</strong></div>
+          <div><span>酚氨比</span><strong>−10.2%</strong></div>
+          <div><span>硒代蛋氨酸 / 硒酸盐</span><strong>51%</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soil-section" id="soil">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="section-index">06 / SOIL ECOLOGY</p>
+          <h2>短期结构变化已知，<br>长期田间结论仍缺席。</h2>
+        </div>
+        <div class="soil-layout">
+          <article class="soil-evidence">
+            <div class="soil-gap-number"><strong>0</strong><span>摘要核验的<br>长期田间研究</span></div>
+            <div class="soil-evidence-copy">
+              <span class="card-label">VERIFIED SHORT-TERM EVIDENCE</span>
+              <h3>番茄盆栽：结构改变，Alpha 多样性未显著下降</h3>
+              <p>5 mg/kg 硒酸盐提高产量和硒累积；硒处理改变根际微生物群落结构与特定类群丰度，但 Chao1 和 Shannon 指数无显著变化。该结果来自短期盆栽，不能外推为长期田间安全性。</p>
+              <div class="soil-tags"><span>根际细菌结构</span><span>群落重塑</span><span>短期盆栽</span></div>
+            </div>
+          </article>
+          <div class="soil-ladder" aria-label="土壤生态证据层级">
+            <div><span>5</span><p>涉及土壤生态主题</p></div>
+            <i>→</i>
+            <div><span>3</span><p>摘要核验记录报告效应</p></div>
+            <i>→</i>
+            <div><span>1</span><p>原始研究直接报告</p></div>
+            <i>→</i>
+            <div class="is-zero"><span>0</span><p>长期田间证据</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section future-section" id="future">
+      <div class="section-inner">
+        <div class="section-heading section-heading-light">
+          <p class="section-index">07 / NEXT-GENERATION DESIGN</p>
+          <h2>下一代高效生态型硒肥，<br>需要同时解决七件事。</h2>
+          <p>以下内容属于基于现有证据的研究展望，不代表已经完成的大田验证结论。</p>
+        </div>
+        <div class="future-grid">
+          <article><span>01</span><h3>精准低剂量</h3><p>基于土壤有效硒、作物需求和目标组织建立区域化剂量模型。</p></article>
+          <article><span>02</span><h3>叶面—根际协同</h3><p>叶面负责可食部位转运，根际载体负责平稳供给和土壤功能。</p></article>
+          <article><span>03</span><h3>有机硒形态定向</h3><p>以有机硒比例、硒代蛋氨酸和食品安全为产品指标。</p></article>
+          <article><span>04</span><h3>纳米 / 微生物载体</h3><p>探索缓控释与生物转化，同时验证稳定性、定殖与规模化。</p></article>
+          <article><span>05</span><h3>多元素与硫素协同</h3><p>协调硫、锌、铁及根际微生物，降低拮抗并提高利用效率。</p></article>
+          <article><span>06</span><h3>品种与时期匹配</h3><p>把高积累品种、关键生育期和收获时间纳入处方。</p></article>
+          <article><span>07</span><h3>长期安全与成本评价</h3><p>纳入多年土壤定位、淋溶、微生物功能和生命周期成本。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reproduce-section" id="reproduce">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="section-index">08 / REPRODUCIBILITY & DELIVERY</p>
+          <h2>从文献证据到课程提交，<br>每一步都有文件。</h2>
+        </div>
+        <div class="deliverable-grid">
+          <article><span>01 · WORKFLOW</span><strong>Skill 工作流</strong><a href="./docs/01-workflow.md">工作流说明</a></article>
+          <article><span>02 · ANALYSIS</span><strong>数据分析</strong><a href="./docs/02-analysis.md">分析流程</a></article>
+          <article><span>03 · VISUAL</span><strong>可视化</strong><a href="./docs/03-visualization.md">结果说明</a></article>
+          <article><span>04 · DEPLOY</span><strong>部署与 PR</strong><a href="./docs/04-deployment.md">部署说明</a></article>
+        </div>
+        <div class="reproduce-layout">
+          <article class="skill-card">
+            <span class="skill-pill">Custom Skill · Course Deliverable</span>
+            <h3>selenium-fertilizer-evidence</h3>
+            <p>将 19 篇文献的证据编码、方向性计数、缺口识别和输出规则固定为可复用工作流。</p>
+            <div class="skill-tree">
+              <code>skills/selenium-fertilizer-evidence/</code>
+              <span>├─ SKILL.md</span>
+              <span>├─ scripts/analyze_selenium_evidence.py</span>
+              <span>└─ references/</span>
+            </div>
+            <div class="skill-actions">
+              <a href="./skills/selenium-fertilizer-evidence/SKILL.html">查看 SKILL.md</a>
+              <a href="./skills/selenium-fertilizer-evidence/scripts/analyze_selenium_evidence.py">查看分析脚本</a>
+              <a href="./workflow/invocation-log.md">调用记录</a>
+            </div>
+          </article>
+          <article class="repro-card">
+            <span class="card-label">ONE COMMAND</span>
+            <h3>确定性复现证据图谱</h3>
+            <pre><code>python3 skills/selenium-fertilizer-evidence/scripts/analyze_selenium_evidence.py \
+  --evidence data/literature_evidence.csv \
+  --profiles data/fertilizer_profiles.csv \
+  --benchmarks data/quantitative_benchmarks.csv \
+  --json-output analysis/analysis_results.json \
+  --summary-output analysis/summary_tables.md \
+  --js-output data/selenium-data.js</code></pre>
+            <div class="artifact-links">
+              <a href="./data/literature_evidence.csv">文献证据表</a>
+              <a href="./analysis/analysis_results.json">分析 JSON</a>
+              <a href="./analysis/summary_tables.md">统计摘要</a>
+              <a href="./REPORT.md">完整报告</a>
+              <a href="./PR_DESCRIPTION.md">PR 描述</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="citation-section">
+      <div class="citation-inner">
+        <div>
+          <span class="card-label">EVIDENCE STANDARD</span>
+          <h2>结论有层级，<br>数字有边界。</h2>
+        </div>
+        <div class="citation-copy">
+          <p><strong>已有结论：</strong>检索摘要和多项研究共同支持，可在限定体系中引用。</p>
+          <p><strong>条件性结论：</strong>明确说明作物、方式、剂量、时期或土壤条件。</p>
+          <p><strong>研究展望：</strong>单独标记“下一代设计”，不作为已经验证的田间效果。</p>
+          <p><strong>核验缺口：</strong>5 篇仅元数据文献、0 篇摘要核验长期田间土壤研究均公开列示。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <span class="brand-symbol" aria-hidden="true">
+        <svg viewBox="0 0 48 48">
+          <path d="M24 39V14"/>
+          <path d="M24 22c-7 0-11-4-11-10 7 0 11 4 11 10Z"/>
+          <path d="M24 29c7 0 11-4 11-10-7 0-11 4-11 10Z"/>
+          <circle cx="24" cy="8" r="3"/>
+          <path d="M13 40h22"/>
+        </svg>
+      </span>
+      <div><strong>Se-Agro Evidence Lab</strong><p>AI4S 农学科研工作流 · 外源硒肥证据图谱</p></div>
+    </div>
+    <div class="footer-links">
+      <a href="./REPORT.md">报告</a>
+      <a href="./data/literature_evidence.csv">证据表</a>
+      <a href="./skills/selenium-fertilizer-evidence/SKILL.html">Skill</a>
+      <a href="#top">回到顶部 ↑</a>
+    </div>
+  </footer>
+
+  <button class="back-to-top" type="button" aria-label="回到页面顶部">↑</button>
+  <script src="./data/selenium-data.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>

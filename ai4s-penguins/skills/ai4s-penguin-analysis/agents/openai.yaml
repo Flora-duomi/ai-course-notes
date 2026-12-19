@@ -1,3 +1,0 @@
-interface:
-  display_name: "AI4S Palmer Penguins Analysis"
-  short_description: "Run reproducible penguin data QA, statistics, and web-ready reporting"
