@@ -2,13 +2,20 @@
 
 用于归档人工智能课程的课堂笔记、学习资料和个人总结，并通过 Git 记录每次修改，方便复习、检索和版本管理。
 
+## 在线入口
+
+- 课程专题站：<https://flora-duomi.github.io/ai-course-notes/>
+- AI4S 实战项目：<https://flora-duomi.github.io/ai-course-notes/ai4s-penguins/>
+- 项目源码：[`ai4s-penguins/`](ai4s-penguins/)
+
 ## 目录结构
 
 ```text
 .
-├── README.md                 # 仓库说明与使用指南
-├── notes/                    # 按课程章节整理 Markdown 笔记
-│   └── README.md             # 笔记目录索引
+├── index.html                # 课程专题站首页
+├── assets/                   # 网站样式
+├── ai4s-penguins/            # Palmer Penguins AI4S 项目
+├── notes/                    # Markdown 笔记
 └── templates/
     └── lecture-note.md       # 课堂笔记模板
 ```
