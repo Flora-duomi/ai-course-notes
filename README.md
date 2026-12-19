@@ -5,7 +5,7 @@
 ## 在线入口
 
 - 课程专题站：<https://flora-duomi.github.io/ai-course-notes/>
-- AI4S 实战项目：<https://flora-duomi.github.io/ai-course-notes/ai4s-penguins/>
+- AI4S 课程项目：<https://flora-duomi.github.io/ai-course-notes/ai4s-penguins/>
 - 项目源码：[`ai4s-penguins/`](ai4s-penguins/)
 
 ## 目录结构

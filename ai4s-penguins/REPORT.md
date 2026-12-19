@@ -1,5 +1,16 @@
 # 基于 Palmer Penguins 的 AI4S 数据科学工作流报告
 
+## 课程要求对应
+
+本报告直接对应 AI4S 数据分析与可视化课程的四项核心流程：
+
+| 课程要求 | 本项目完成情况 | 交付物 |
+| --- | --- | --- |
+| 确定真实科研需求 | 选择已发表 Palmer Penguins 观测研究，明确物种、性别与形态变量关系 | 原始论文、研究问题与本报告 |
+| 自建 SKILL | 创建 `ai4s-penguin-analysis`，规定输入 schema、分析步骤、QA 和输出 | `skills/ai4s-penguin-analysis/SKILL.md` |
+| 调用 SKILL 完成分析 | 调用脚本完成数据预处理、量化统计、绘图数据、图表与结果解读 | 分析脚本、JSON、统计表、交互网页 |
+| 发布到 GitHub Pages | 将报告和可交互可视化发布为在线课程项目 | `index.html` 与 GitHub Pages |
+
 ## 摘要
 
 本项目使用 Palmer Station Antarctica LTER 公开的 Palmer Penguins 观测数据，围绕“物种、性别与形态测量之间存在怎样的结构化差异”开展可复现分析。项目严格按照 AI4S 工作流执行：先定义真实科研问题，再将数据规范、统计口径、质量门禁与输出格式沉淀为自定义 Skill，随后调用该 Skill 完成数据预处理、统计计算、图表绘制与结果解读，最后发布为可交互 GitHub Pages 网站。

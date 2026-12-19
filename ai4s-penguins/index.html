@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Palmer Penguins AI4S 数据分析与可视化：复现真实生态数据统计主题，并展示自定义 Skill、分析代码、交互图表与可复现发布流程。">
+  <meta name="description" content="AI4S 数据分析与可视化课程项目：以 Palmer Penguins 真实科研数据为案例，完成需求定义、自建 SKILL、调用 SKILL 分析、交互可视化与 GitHub Pages 发布。">
   <meta name="theme-color" content="#082a35">
-  <title>Palmer Penguins · AI4S 数据科学工作流</title>
+  <title>AI4S 数据分析与可视化 · Palmer Penguins 课程项目</title>
   <link rel="stylesheet" href="./assets/styles.css">
 </head>
 <body>
@@ -23,16 +23,16 @@
           </svg>
         </span>
         <span class="brand-copy">
-          <strong>Polar Data Lab</strong>
-          <small>AI4S · Penguin Study</small>
+          <strong>AI4S Course Lab</strong>
+          <small>课程项目成果 · Skill → Data → Pages</small>
         </span>
       </a>
       <nav class="top-nav" aria-label="主要导航">
-        <a href="#question">研究问题</a>
-        <a href="#lab">交互实验室</a>
+        <a href="#course-map">课程要求</a>
+        <a href="#question">研究案例</a>
+        <a href="#lab">交互分析</a>
         <a href="#findings">核心发现</a>
-        <a href="#methods">方法</a>
-        <a href="#reproduce">复现</a>
+        <a href="#reproduce">成果证据</a>
       </nav>
     </div>
   </header>
@@ -43,25 +43,25 @@
       <div class="aurora aurora-two"></div>
       <div class="hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow"><span>AI for Science</span><span>Palmer Station · Antarctica</span></p>
-          <h1>用一只企鹅，<br><em>读懂科学数据。</em></h1>
-          <p class="hero-lead">从 344 条真实观测出发，通过可复用的 AI4S Skill 完成数据质量检查、统计分析、交互可视化与可复现发布。</p>
+          <p class="eyebrow"><span>AI4S 数据分析与可视化</span><span>2026 课程项目</span></p>
+          <h1>让真实数据，<br><em>走完一条 AI4S 工作流。</em></h1>
+          <p class="hero-lead">本课程项目围绕四项核心要求展开：确定真实科研需求、自建可复用 SKILL、调用 SKILL 完成分析与可视化，并把全部过程与结果发布到 GitHub Pages。</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#lab">打开交互图表 <span aria-hidden="true">↘</span></a>
-            <a class="button button-ghost" href="#reproduce">查看分析代码</a>
+            <a class="button button-primary" href="#course-map">查看课程要求映射 <span aria-hidden="true">↘</span></a>
+            <a class="button button-ghost" href="#lab">打开交互分析</a>
           </div>
           <div class="dataset-badges" aria-label="数据集属性">
-            <span>CC0 Data</span>
-            <span>Gorman et al. · 2014</span>
-            <span>Reproducible Python</span>
+            <span>自建 Custom Skill</span>
+            <span>真实科研观测数据</span>
+            <span>GitHub Pages 发布</span>
           </div>
         </div>
 
         <div class="hero-figure" aria-labelledby="hero-figure-title">
           <div class="figure-header">
             <div>
-              <span class="figure-kicker">OBSERVATION MAP</span>
-              <h2 id="hero-figure-title">体型与物种的轮廓</h2>
+              <span class="figure-kicker">COURSE OUTCOME MAP</span>
+              <h2 id="hero-figure-title">真实数据与课程成果</h2>
             </div>
             <span class="live-dot"><i></i> 344 records</span>
           </div>
@@ -103,16 +103,16 @@
     <section class="section question-section" id="question">
       <div class="section-inner">
         <div class="section-heading">
-          <p class="section-index">01 / RESEARCH QUESTION</p>
-          <h2>把真实生态数据，变成<br>可检验的问题。</h2>
-          <p>本项目复现 Palmer Penguins 研究中的核心统计主题：物种、性别和岛屿如何与企鹅的喙部形态、鳍长和体重共同变化。</p>
+          <p class="section-index">01 / COURSE BRIEF</p>
+          <h2>这不是只做一张图，<br>而是完成一条课程工作流。</h2>
+          <p>为满足课程对真实科研数据的要求，本项目复现已发表 Palmer Penguins 研究中的核心统计主题，并把“研究需求 → Skill → 分析 → Pages”完整串联。</p>
         </div>
 
         <div class="research-grid">
           <article class="research-card research-card-main">
-            <span class="card-label">核心问题</span>
+            <span class="card-label">真实科研需求</span>
             <h3>不同企鹅物种的形态与体重存在怎样的结构化差异？</h3>
-            <p>仅凭总体相关系数容易忽略群体结构。本项目同时计算总体统计量与物种内统计量，检查“总体趋势”和“组内趋势”是否一致。</p>
+            <p>研究同时计算总体统计量与物种内统计量，检查“总体趋势”和“组内趋势”是否一致——这正是课程要求中的真实科研数据问题。</p>
             <div class="question-chips">
               <span>物种差异</span>
               <span>性别二态性</span>
@@ -121,29 +121,34 @@
             </div>
           </article>
           <article class="research-card paper-card">
-            <span class="card-label">原始研究</span>
+            <span class="card-label">复现已发表研究</span>
             <h3>Ecological Sexual Dimorphism and Environmental Variability</h3>
             <p>Gorman KB, Williams TD, Fraser WR · PLoS ONE · 2014</p>
             <a href="https://doi.org/10.1371/journal.pone.0090081" target="_blank" rel="noopener">查看论文 DOI <span aria-hidden="true">↗</span></a>
           </article>
         </div>
 
-        <div class="workflow-grid" aria-label="AI4S 工作流">
+        <div class="course-requirement-banner">
+          <div><span>COURSE FLOW</span><strong>课程四项核心流程完成度</strong></div>
+          <p><b>4 / 4</b> 已完成：需求、Skill、调用分析、Pages 发布</p>
+        </div>
+
+        <div class="workflow-grid" id="course-map" aria-label="课程四项核心流程">
           <article>
             <span>01</span>
-            <div><strong>定义研究需求</strong><p>明确数据对象、研究问题与可验证统计指标。</p></div>
+            <div><strong>确定真实科研需求</strong><p>选择已发表论文中的观测数据，明确可检验的研究问题与统计指标。</p></div>
           </article>
           <article>
             <span>02</span>
-            <div><strong>沉淀为 Skill</strong><p>固化管理 schema、方法、质量门禁和输出格式。</p></div>
+            <div><strong>自建 SKILL</strong><p>在仓库中定义任务目标、数据规范、分析步骤、质量门禁与输出格式。</p></div>
           </article>
           <article>
             <span>03</span>
-            <div><strong>调用并校验</strong><p>确定性地计算结果、检查缺失值并输出 JSON。</p></div>
+            <div><strong>调用 SKILL 完成分析</strong><p>运行确定性脚本完成预处理、统计计算与绘图，并保留代码和调用记录。</p></div>
           </article>
           <article>
             <span>04</span>
-            <div><strong>发布与复现</strong><p>以静态网页发布，同时保留数据、代码和调用记录。</p></div>
+            <div><strong>发布到 GitHub Pages</strong><p>把分析报告与可视化结果整理成可在线浏览、可交互的课程项目网站。</p></div>
           </article>
         </div>
       </div>
@@ -152,9 +157,9 @@
     <section class="section lab-section" id="lab">
       <div class="section-inner">
         <div class="section-heading section-heading-light">
-          <p class="section-index">02 / INTERACTIVE LAB</p>
-          <h2>亲手切换变量，<br>观察结论如何变化。</h2>
-          <p>选择两个形态指标，切换物种可见性。图表、相关系数、回归线和分组摘要会实时重算。</p>
+          <p class="section-index">02 / SKILL OUTPUT · INTERACTIVE</p>
+          <h2>调用 SKILL 后，<br>结果可以被探索。</h2>
+          <p>选择两个形态指标并切换物种可见性；图表、相关系数、回归线与分组摘要会基于原始观测实时重算。</p>
         </div>
 
         <div class="lab-shell">
@@ -239,8 +244,8 @@
     <section class="section findings-section" id="findings">
       <div class="section-inner">
         <div class="section-heading">
-          <p class="section-index">03 / KEY FINDINGS</p>
-          <h2>四个结论，<br>以及一个重要的统计陷阱。</h2>
+          <p class="section-index">03 / COURSE FINDINGS</p>
+          <h2>课程分析得到的<br>四个关键发现。</h2>
         </div>
         <div class="findings-grid">
           <article class="finding-card finding-card-feature">
@@ -276,8 +281,8 @@
     <section class="section methods-section" id="methods">
       <div class="section-inner">
         <div class="section-heading">
-          <p class="section-index">04 / METHODS &amp; QUALITY</p>
-          <h2>先检查数据，<br>再解释图表。</h2>
+          <p class="section-index">04 / METHOD &amp; QUALITY GATE</p>
+          <h2>先检查数据，<br>再解释可视化。</h2>
         </div>
         <div class="methods-layout">
           <article class="quality-card">
@@ -331,15 +336,22 @@
     <section class="section reproduce-section" id="reproduce">
       <div class="section-inner">
         <div class="section-heading section-heading-light">
-          <p class="section-index">05 / REPRODUCIBILITY</p>
-          <h2>从 Skill 到报告，<br>每一步都有记录。</h2>
+          <p class="section-index">05 / COURSE DELIVERABLES</p>
+          <h2>课程要求的每一步，<br>都留下可检查的证据。</h2>
+        </div>
+
+        <div class="deliverable-grid" aria-label="课程交付证据">
+          <article><span>01 · 需求</span><strong>真实科研问题</strong><a href="./REPORT.md">研究报告</a></article>
+          <article><span>02 · Skill</span><strong>自定义工作流</strong><a href="./skills/ai4s-penguin-analysis/SKILL.html">SKILL.md</a></article>
+          <article><span>03 · 执行</span><strong>代码与结果</strong><a href="./analysis/analysis_results.json">分析 JSON</a></article>
+          <article><span>04 · 发布</span><strong>交互网页</strong><a href="./index.html">本页面</a></article>
         </div>
 
         <div class="reproduce-layout">
           <article class="skill-card">
-            <span class="skill-pill">Custom Skill</span>
+            <span class="skill-pill">Course Deliverable · Custom Skill</span>
             <h3>ai4s-penguin-analysis</h3>
-            <p>Skill 固定了数据 schema、统计口径、输出文件和质量门禁，使同类 Palmer Penguins 数据可以按相同流程重复分析。</p>
+            <p>该 Skill 是课程的核心交付物：它固定了数据 schema、统计口径、输出文件和质量门禁，使真实科研数据可以按相同流程重复分析。</p>
             <div class="skill-tree" aria-label="项目目录">
               <code>skills/ai4s-penguin-analysis/</code>
               <span>├─ SKILL.md</span>
@@ -403,12 +415,12 @@
           <path d="M20 37l-3 6m10-5 1 5"/>
         </svg>
       </span>
-      <div><strong>Polar Data Lab</strong><p>AI4S · 可复现数据科学课程项目</p></div>
+      <div><strong>AI4S Course Lab</strong><p>课程项目成果 · Skill → Data → Pages</p></div>
     </div>
     <div class="footer-links">
       <a href="./REPORT.md">报告</a>
       <a href="./data/penguins.csv">数据</a>
-      <a href="./skills/ai4s-penguin-analysis/SKILL.html">Skill</a>
+      <a href="./skills/ai4s-penguin-analysis/SKILL.html">课程 Skill</a>
       <a href="#top">回到顶部 ↑</a>
     </div>
   </footer>

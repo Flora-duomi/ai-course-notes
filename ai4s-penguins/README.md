@@ -2,6 +2,15 @@
 
 面向真实科研数据的 AI4S 课程项目。项目先建立可复用的自定义 Skill，再调用该 Skill 完成 Palmer Penguins 数据的质量检查、统计分析、交互式可视化和 GitHub Pages 发布。
 
+## 课程要求对应
+
+| 课程核心要求 | 本项目实现 | 可检查证据 |
+| --- | --- | --- |
+| 确定真实科研需求 | 复现 Gorman et al. (2014) 的企鹅形态、性别二态性与变量关系主题 | [REPORT.md](REPORT.md)、原始论文 DOI |
+| 自建 SKILL | 创建 `ai4s-penguin-analysis`，定义数据规范、方法、QA 与输出 | [SKILL.md](skills/ai4s-penguin-analysis/SKILL.md) |
+| 调用 SKILL 完成分析 | 运行确定性 Python 脚本，生成统计结果与交互图表 | [分析脚本](skills/ai4s-penguin-analysis/scripts/analyze_penguins.py)、[调用记录](workflow/invocation-log.md) |
+| 发布到 GitHub Pages | 将课程报告与可视化整理为响应式交互网站 | 在线报告与 `index.html` |
+
 ## 在线成果
 
 - 交互式报告：`https://flora-duomi.github.io/ai-course-notes/ai4s-penguins/`
